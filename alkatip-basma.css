@@ -1,0 +1,23 @@
+@font-face {
+  font-family: "ALKATIP Basma";
+  src: local("ALKATIP Basma"), local("ALKATIPBasma"),
+    url("https://db.onlinewebfonts.com/t/3c16518f40da2fc2901f37666c0556a7.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/3c16518f40da2fc2901f37666c0556a7.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ALKATIP Basma";
+  src: local("ALKATIP Basma Bold"), local("ALKATIPBasma-Bold"),
+    url("https://db.onlinewebfonts.com/t/7675459f51597b38938916f2253af895.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/7675459f51597b38938916f2253af895.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.uyghur-font {
+  font-family: "ALKATIP Basma", Tahoma, Arial, sans-serif;
+}

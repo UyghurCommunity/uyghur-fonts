@@ -1,0 +1,27 @@
+{
+  "name": "@uyghurcommunity/uyghur-fonts",
+  "version": "0.1.0",
+  "description": "CSS stylesheets for ALKATIP Basma regular and bold in Uyghur web projects.",
+  "license": "MIT",
+  "author": "UyghurCommunity",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UyghurCommunity/uyghur-fonts.git"
+  },
+  "homepage": "https://github.com/UyghurCommunity/uyghur-fonts#readme",
+  "bugs": "https://github.com/UyghurCommunity/uyghur-fonts/issues",
+  "keywords": ["uyghur", "fonts", "alkatip", "basma", "css", "rtl"],
+  "style": "alkatip-basma.css",
+  "exports": {
+    ".": "./alkatip-basma.css",
+    "./alkatip-basma.css": "./alkatip-basma.css",
+    "./alkatip-basma-local.css": "./alkatip-basma-local.css"
+  },
+  "sideEffects": ["*.css"],
+  "files": ["alkatip-basma.css", "alkatip-basma-local.css"],
+  "scripts": {
+    "test": "node --test",
+    "prepack": "npm test"
+  },
+  "publishConfig": { "access": "public" }
+}

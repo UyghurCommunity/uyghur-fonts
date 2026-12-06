@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "ALKATIP Basma";
+  src: local("ALKATIP Basma"), local("ALKATIPBasma");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ALKATIP Basma";
+  src: local("ALKATIP Basma Bold"), local("ALKATIPBasma-Bold");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.uyghur-font {
+  font-family: "ALKATIP Basma", Tahoma, Arial, sans-serif;
+}
