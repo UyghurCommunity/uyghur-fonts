@@ -75,11 +75,11 @@ test('each bundled family ships its OFL license', async () => {
   }
 });
 
-test('uyghur.css styles lang="ug" text and leaves Latin and Cyrillic Uyghur alone', async () => {
+test('uyghur.css styles elements marked lang="ug" and leaves Latin and Cyrillic Uyghur alone', async () => {
   const css = await read(`${name}/uyghur.css`);
   assert.match(css, /--uyghur-font-family: "ALKATIP Basma"/);
   assert.match(css, /--uyghur-line-height: 1\.9;/);
-  assert.match(css, /:where\(\.uyghur-font, :lang\(ug\):not\(:lang\(ug-Latn\), :lang\(ug-Cyrl\)\)\)/);
+  assert.ok(css.includes(':where(.uyghur-font, [lang|="ug" i]:not([lang^="ug-Latn" i], [lang^="ug-Cyrl" i]))'));
   assert.match(css, /letter-spacing: normal;/);
 });
 

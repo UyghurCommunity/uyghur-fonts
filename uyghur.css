@@ -62,7 +62,7 @@
   --uyghur-line-height: 1.9;
 }
 
-:where(.uyghur-font, :lang(ug):not(:lang(ug-Latn), :lang(ug-Cyrl))) {
+:where(.uyghur-font, [lang|="ug" i]:not([lang^="ug-Latn" i], [lang^="ug-Cyrl" i])) {
   font-family: var(--uyghur-font-family);
   line-height: var(--uyghur-line-height);
   letter-spacing: normal;

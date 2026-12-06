@@ -7,7 +7,7 @@
   - Scheherazade New, unmodified, because its license reserves the name for the original files.
   - Each family also has a small separate file for « and ».
 - New stylesheets:
-  - `uyghur.css` and `uyghur-local.css` style every `lang="ug"` / `lang="ug-Arab"` element and the `uyghur-font` class. They set the `--uyghur-font-family` and `--uyghur-line-height` variables.
+  - `uyghur.css` and `uyghur-local.css` style every element whose own `lang` is `ug` or `ug-Arab`, and the `uyghur-font` class. They set the `--uyghur-font-family` and `--uyghur-line-height` variables.
   - `scheherazade-new.css`, `noto-naskh-arabic.css` and `noto-sans-arabic.css` load one family each.
 - The `uyghur-font` class in `alkatip-basma.css` now falls back to Noto Naskh Arabic and Noto Sans Arabic before Tahoma.
 - Tailwind CSS: `tailwind-theme.css` for v4 and `tailwind-preset` for v3.

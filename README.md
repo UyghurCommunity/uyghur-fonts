@@ -36,10 +36,12 @@ import '@uyghurcommunity/uyghur-fonts/uyghur.css';
 
 `uyghur.css` styles these elements:
 
-- every element with `lang="ug"` or `lang="ug-Arab"`;
+- every element whose own `lang` attribute is `ug` or `ug-Arab`;
 - the `uyghur-font` class.
 
-Elements marked `ug-Latn` or `ug-Cyrl` keep your page font. The rules have zero specificity, so any rule of yours wins.
+The styles reach the rest of the content by ordinary inheritance, so fonts you set inside, such as for code, still apply. The rules have zero specificity, so any rule of yours wins.
+
+Elements marked `ug-Latn` or `ug-Cyrl` are not styled. Inside a Uyghur element they inherit its font, unless you style them.
 
 The font stack is ALKATIP Basma, then the bundled Noto Naskh Arabic, then system fonts.
 

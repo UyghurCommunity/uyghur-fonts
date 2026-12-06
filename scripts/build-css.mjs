@@ -91,10 +91,12 @@ const VARIABLES = [
   '}',
 ].join('\n');
 
-// Zero specificity, so any rule in the page overrides it. Latin and Cyrillic
-// Uyghur keep the page's own font.
+// Matches only the element that carries lang="ug…", not its descendants, so
+// fonts set inside it (code, icons) still inherit normally. Zero specificity,
+// so any rule in the page overrides it. Latin and Cyrillic Uyghur keep the
+// page's own font.
 const AUTO = [
-  ':where(.uyghur-font, :lang(ug):not(:lang(ug-Latn), :lang(ug-Cyrl))) {',
+  ':where(.uyghur-font, [lang|="ug" i]:not([lang^="ug-Latn" i], [lang^="ug-Cyrl" i])) {',
   '  font-family: var(--uyghur-font-family);',
   '  line-height: var(--uyghur-line-height);',
   '  letter-spacing: normal;',
