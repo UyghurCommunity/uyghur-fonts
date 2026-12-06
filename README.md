@@ -2,6 +2,8 @@
 
 Use ALKATIP Basma regular and bold in Uyghur web projects with a CSS import. The stylesheets work without JavaScript.
 
+[Open the live font specimen](https://uyghurcommunity.github.io/uyghur-fonts/) to try the weights on your own text and copy the npm setup. The Uyghur specimen strings need native-speaker review. The alphabet is based on [Uyghur Text’s modern Arabic-script repertoire](https://github.com/UyghurCommunity/uyghur-text/blob/main/src/alphabet.js).
+
 ## Install
 
 ```sh

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try ALKATIP Basma Regular and Bold in a live Uyghur font specimen and install the CSS from npm.">
+  <meta name="theme-color" content="#f2f5ed">
+  <title>Uyghur Fonts · ALKATIP Basma</title>
+  <link rel="stylesheet" href="./alkatip-basma.css">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-width site-header">
+    <a class="brand" href="./">Uyghur Fonts</a>
+    <nav aria-label="Main navigation">
+      <a href="#specimen">Specimen</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/UyghurCommunity/uyghur-fonts">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page-width">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading">Uyghur<br class="hero-break"> Fonts</h1>
+        <p>Try ALKATIP Basma in your own text. Choose Regular or Bold, adjust the size, and get the CSS for your project.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#specimen">Try the specimen</a>
+          <a class="button secondary" href="#install">Install from npm</a>
+        </div>
+      </div>
+      <div class="hero-samples" aria-label="ALKATIP Basma weight samples">
+        <div class="hero-sample">
+          <span class="sample-label">Regular <span>400</span></span>
+          <span class="uyghur-font hero-type" lang="ug-Arab" dir="rtl">ئۇيغۇرچە</span>
+        </div>
+        <div class="hero-sample bold">
+          <span class="sample-label">Bold <span>700</span></span>
+          <span class="uyghur-font hero-type" lang="ug-Arab" dir="rtl">ئۇيغۇرچە</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="specimen" aria-labelledby="specimen-heading">
+      <div class="section-heading">
+        <h2 id="specimen-heading">Type specimen</h2>
+        <p>Text stays in your browser.</p>
+      </div>
+      <div class="specimen">
+        <div class="controls">
+          <fieldset>
+            <legend>Weight</legend>
+            <div class="segmented">
+              <label><input type="radio" name="weight" value="400" checked><span>Regular</span></label>
+              <label><input type="radio" name="weight" value="700"><span>Bold</span></label>
+            </div>
+          </fieldset>
+          <div class="size-control">
+            <label for="font-size">Size</label>
+            <output id="font-size-value" for="font-size">72 px</output>
+            <input id="font-size" type="range" min="24" max="120" value="72" step="1">
+          </div>
+          <div class="direction-control">
+            <label for="text-direction">Direction</label>
+            <select id="text-direction">
+              <option value="auto">Auto</option>
+              <option value="rtl">Right to left</option>
+              <option value="ltr">Left to right</option>
+            </select>
+          </div>
+        </div>
+        <div class="specimen-output">
+          <p class="uyghur-font" id="preview" lang="ug-Arab" dir="auto">ئۇيغۇرچە خەت نۇسخىلىرى</p>
+        </div>
+        <div class="editor">
+          <div class="editor-heading">
+            <label for="sample-text">Your text</label>
+            <div class="sample-actions" aria-label="Sample text">
+              <button type="button" data-sample="alphabet">Alphabet</button>
+              <button type="button" data-sample="mixed">Mixed text</button>
+              <button type="button" data-sample="numbers">Numbers</button>
+            </div>
+          </div>
+          <textarea id="sample-text" class="uyghur-font" lang="ug-Arab" dir="auto" rows="2" spellcheck="false">ئۇيغۇرچە خەت نۇسخىلىرى</textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="section install-section" id="install" aria-labelledby="install-heading">
+      <div class="section-heading">
+        <h2 id="install-heading">Install from npm</h2>
+        <a href="https://www.npmjs.com/package/@uyghurcommunity/uyghur-fonts">View package</a>
+      </div>
+      <div class="install-grid">
+        <div class="install-card">
+          <h3>Add the package</h3>
+          <div class="snippet">
+            <pre tabindex="0"><code id="install-code">npm install @uyghurcommunity/uyghur-fonts</code></pre>
+            <button type="button" data-copy="install-code" aria-label="Copy npm install command">Copy</button>
+          </div>
+        </div>
+        <div class="install-card">
+          <h3>Import the stylesheet</h3>
+          <div class="snippet">
+            <pre tabindex="0"><code id="import-code">import '@uyghurcommunity/uyghur-fonts/alkatip-basma.css';</code></pre>
+            <button type="button" data-copy="import-code" aria-label="Copy stylesheet import">Copy</button>
+          </div>
+          <p>Apply <code>class="uyghur-font"</code> to the text you want to style.</p>
+        </div>
+      </div>
+      <p class="install-note">For installed fonts only, import <code>@uyghurcommunity/uyghur-fonts/alkatip-basma-local.css</code>.</p>
+      <p id="copy-status" class="sr-only" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="page-width site-footer">
+    <a href="https://github.com/UyghurCommunity">UyghurCommunity</a>
+    <p>ALKATIP Basma by Alim Ahat and Ruzmuhammad, Uighursoft. <a href="https://www.onlinewebfonts.com/download/3c16518f40da2fc2901f37666c0556a7">Font source</a></p>
+  </footer>
+</body>
+</html>
