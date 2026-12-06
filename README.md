@@ -185,6 +185,7 @@ The checker reads TTF, OTF, WOFF and WOFF2 files and reports:
 
 Options and exit status:
 
+- `--text "…"` also lists the characters of your text that the font cannot show, and fails if there are any.
 - `--json` prints the full report.
 - Exit status 1 means a font falls short.
 - Exit status 2 means a file could not be read.

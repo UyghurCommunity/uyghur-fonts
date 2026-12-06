@@ -3,11 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { checkFont, nodeDecoders, VERDICTS, LETTERS, PUNCTUATION, LATIN, CYRILLIC } from '../check.js';
 
-const HELP = `Usage: uyghur-font-check [--json] <font file>...
+const HELP = `Usage: uyghur-font-check [--json] [--text "your text"] <font file>...
 
 Checks whether TTF, OTF, WOFF or WOFF2 fonts can set Uyghur text: the 33
 Arabic-script letters and their joined forms, the لا ligature, Uyghur
-punctuation, and the Latin (ULY) and Cyrillic (USY) letters.
+punctuation, and the Latin (ULY) and Cyrillic (USY) letters. With --text,
+it also lists the characters of your text that the font cannot show.
 
 Exit status: 0 when every font sets all Uyghur letters with joined forms
 (or uses contextual rules the checker cannot read), 1 when a font falls
@@ -20,7 +21,13 @@ if (!args.length || args.includes('--help') || args.includes('-h')) {
   process.exit(args.length ? 0 : 2);
 }
 const json = args.includes('--json');
-const files = args.filter((a) => !a.startsWith('--'));
+const textAt = args.indexOf('--text');
+const text = textAt >= 0 ? args[textAt + 1] : undefined;
+if (textAt >= 0 && text === undefined) {
+  process.stderr.write('--text needs a value, for example --text "ئۇيغۇرچە"\n');
+  process.exit(2);
+}
+const files = args.filter((a, i) => !a.startsWith('--') && (textAt < 0 || i !== textAt + 1));
 
 const share = (missing, all) => (missing.length ? `${all.length - missing.length}/${all.length}, missing ${missing.join(' ')}` : `${all.length}/${all.length}`);
 const shareCount = (missing, all) => (missing.length ? `${all.length - missing.length}/${all.length}` : `${all.length}/${all.length}`);
@@ -30,9 +37,9 @@ const results = [];
 let status = 0;
 for (const file of files) {
   try {
-    const report = await checkFont(await readFile(file), { decoders });
+    const report = await checkFont(await readFile(file), { decoders, text });
     results.push({ file, ...report });
-    if (!['ready', 'unverified'].includes(report.verdict)) status = Math.max(status, 1);
+    if (!['ready', 'unverified'].includes(report.verdict) || report.text?.missing.length) status = Math.max(status, 1);
   } catch (error) {
     results.push({ file, error: error.message });
     status = 2;
@@ -58,6 +65,7 @@ if (json) {
       `  Punctuation     ${share(r.missing.punctuation, PUNCTUATION)}`,
       `  Latin (ULY)     ${shareCount(r.missing.latin, LATIN)}`,
       `  Cyrillic (USY)  ${shareCount(r.missing.cyrillic, CYRILLIC)}`,
+      ...(r.text ? [`  Your text       ${r.text.missing.length ? `cannot show ${r.text.missing.join(' ')}` : 'every character shown'}`] : []),
       '',
     ].join('\n') + '\n');
   }

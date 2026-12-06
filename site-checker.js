@@ -4,6 +4,8 @@ import { addUploadedFont } from './site-fonts.js';
 const input = document.getElementById('font-file');
 const zone = document.getElementById('drop-zone');
 const out = document.getElementById('check-result');
+const textBox = document.getElementById('check-text');
+let lastFile = null;
 
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -39,6 +41,7 @@ async function registerFont(buffer) {
 }
 
 async function check(file) {
+  lastFile = file;
   out.hidden = false;
   out.replaceChildren(el('p', { textContent: `Reading ${file.name}…` }));
   const buffer = await file.arrayBuffer();
@@ -46,7 +49,7 @@ async function check(file) {
   let report = null;
   let error = null;
   try {
-    report = await checkFont(buffer, { decoders: browserDecoders() });
+    report = await checkFont(buffer, { decoders: browserDecoders(), text: textBox.value.trim() ? textBox.value : undefined });
   } catch (e) {
     error = e.message;
   }
@@ -77,12 +80,17 @@ async function check(file) {
       row('Punctuation', report.missing.punctuation, PUNCTUATION),
       row('Latin (ULY)', report.missing.latin, LATIN),
       row('Cyrillic (USY)', report.missing.cyrillic, CYRILLIC),
+      report.text ? el('div', { className: `stat ${report.text.missing.length ? 'warn' : 'ok'}` }, el('dt', {}, 'Your text'),
+        el('dd', {}, report.text.missing.length ? `${report.text.missing.length} missing` : 'All shown',
+          report.text.missing.length ? el('span', { className: 'missing-list', textContent: ` ${report.text.missing.join(' ')}` }) : null)) : null,
     ),
     letterChips(report),
     drawn ? el('p', {}, 'The specimen and letter-form table can now use your font. ', el('a', { href: '#letters', textContent: 'See the letter forms' }), '.') : null,
   );
 }
 
+let textTimer;
+textBox.addEventListener('input', () => { clearTimeout(textTimer); if (lastFile) textTimer = setTimeout(() => check(lastFile), 400); });
 input.addEventListener('change', () => input.files[0] && check(input.files[0]));
 zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragging'); });
 zone.addEventListener('dragleave', () => zone.classList.remove('dragging'));

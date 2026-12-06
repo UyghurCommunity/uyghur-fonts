@@ -137,6 +137,10 @@
           <span class="drop-title">Choose a font file</span>
           <span class="drop-hint">TTF, OTF, WOFF or WOFF2. You can also drop it here.</span>
         </label>
+        <div class="check-text">
+          <label for="check-text">Text to test <span>(optional)</span></label>
+          <textarea id="check-text" lang="ug-Arab" dir="auto" rows="2" spellcheck="false" placeholder="Paste text to see which characters the font cannot show"></textarea>
+        </div>
         <div class="check-result" id="check-result" aria-live="polite" hidden></div>
       </div>
       <p class="section-note">The checker reads the font's character map and OpenType joining rules. It looks for the 33 letters, their joined forms, the لا ligature, Uyghur punctuation, and the letters of the Latin (ULY) and Cyrillic (USY) scripts. On the command line: <code>npx -p @uyghurcommunity/uyghur-fonts uyghur-font-check MyFont.ttf</code></p>
