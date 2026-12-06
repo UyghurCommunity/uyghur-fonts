@@ -79,3 +79,21 @@ test('font-reports.json matches the checker for every bundled font', async () =>
     }
   }
 });
+
+test('text option lists each character the font cannot show, once', async () => {
+  const bytes = await load('fonts/noto-naskh-arabic-uyghur-400.woff2');
+  const r = await checkFont(bytes, { decoders, text: 'ئۇيغۇرچە Kitab kitab‌ «سۆز»\n' });
+  assert.deepEqual(r.text.missing, ['K', 'i', 't', 'a', 'b', 'k', '«', '»']);
+  assert.equal((await checkFont(bytes, { decoders })).text, undefined);
+  assert.deepEqual((await checkFont(bytes, { decoders, text: 'ئۇيغۇرچە' })).text.missing, []);
+});
+
+test('the CLI --text option reports and fails on missing characters', async () => {
+  const bin = new URL('bin/uyghur-font-check.js', root).pathname;
+  const font = new URL('fonts/noto-sans-arabic-uyghur-400.woff2', root).pathname;
+  const ok = await run(process.execPath, [bin, '--text', 'ئۇيغۇرچە', font]);
+  assert.match(ok.stdout, /Your text\s+every character shown/);
+  const bad = await run(process.execPath, [bin, font, '--text', 'ئۇيغۇر Ö']).catch((e) => e);
+  assert.equal(bad.code, 1);
+  assert.match(bad.stdout, /cannot show Ö/);
+});

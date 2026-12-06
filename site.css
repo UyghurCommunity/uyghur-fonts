@@ -199,6 +199,9 @@ textarea {
 .drop-zone:focus-within { outline: 3px solid #8c4823; outline-offset: 4px; }
 .drop-title { font-weight: 700; font-size: 1.1rem; }
 .drop-hint { color: var(--muted); font-size: .9rem; }
+.check-text { display: grid; gap: .35rem; }
+.check-text label { font-size: .9rem; font-weight: 650; }
+.check-text label span { font-weight: 400; color: var(--muted); }
 .check-result { display: grid; gap: .8rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); }
 .check-result h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
 .verdict-line { font-weight: 650; }

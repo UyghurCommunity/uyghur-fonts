@@ -252,8 +252,24 @@ function decomposed(gsub, gid) {
 
 const missingFrom = (cmap, chars) => chars.filter((c) => !cmap.has(c.codePointAt(0)));
 
-/** Checks one font file. `bytes` is an ArrayBuffer or Uint8Array. */
-export async function checkFont(bytes, { decoders } = {}) {
+// Characters a font does not need to draw: spaces, controls, joiners and
+// direction marks.
+const INVISIBLE = /[\s\p{Cc}\p{Cf}]/u;
+
+/** The characters of `text` that `cmap` has no glyph for, each listed once. */
+function missingInText(cmap, text) {
+  const missing = new Set();
+  for (const ch of String(text ?? '')) {
+    if (!INVISIBLE.test(ch) && !cmap.has(ch.codePointAt(0))) missing.add(ch);
+  }
+  return [...missing];
+}
+
+/**
+ * Checks one font file. `bytes` is an ArrayBuffer or Uint8Array. Pass `text`
+ * to also list the characters of your own text that the font cannot show.
+ */
+export async function checkFont(bytes, { decoders, text } = {}) {
   const { format, tables } = await readTables(bytes, decoders);
   if (!tables.cmap) throw new FontError('This font has no character map (cmap table).');
   const cmap = parseCmap(tables.cmap);
@@ -304,6 +320,7 @@ export async function checkFont(bytes, { decoders } = {}) {
       latin: missingFrom(cmap, LATIN),
       cyrillic: missingFrom(cmap, CYRILLIC),
     },
+    ...(text == null ? {} : { text: { missing: missingInText(cmap, text) } }),
     joining: {
       features: ['isol', 'init', 'medi', 'fina', 'rlig', 'liga', 'calt'].filter((t) => gsub.has(t)),
       unjoined,
