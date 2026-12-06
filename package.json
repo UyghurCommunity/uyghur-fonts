@@ -1,8 +1,8 @@
 {
   "name": "@uyghurcommunity/uyghur-fonts",
-  "version": "0.1.0",
-  "description": "CSS stylesheets for ALKATIP Basma regular and bold in Uyghur web projects.",
-  "license": "MIT",
+  "version": "0.2.0",
+  "description": "Uyghur web fonts: ALKATIP Basma plus bundled open-license Scheherazade New, Noto Naskh Arabic and Noto Sans Arabic, with CSS variables, :lang(ug) rules and Tailwind and Next.js helpers.",
+  "license": "MIT AND OFL-1.1",
   "author": "UyghurCommunity",
   "repository": {
     "type": "git",
@@ -10,18 +10,68 @@
   },
   "homepage": "https://github.com/UyghurCommunity/uyghur-fonts#readme",
   "bugs": "https://github.com/UyghurCommunity/uyghur-fonts/issues",
-  "keywords": ["uyghur", "fonts", "alkatip", "basma", "css", "rtl"],
+  "keywords": [
+    "uyghur",
+    "fonts",
+    "alkatip",
+    "basma",
+    "noto",
+    "scheherazade",
+    "css",
+    "rtl",
+    "tailwind",
+    "nextjs"
+  ],
+  "type": "module",
   "style": "alkatip-basma.css",
+  "bin": {
+    "uyghur-font-check": "bin/uyghur-font-check.js"
+  },
   "exports": {
     ".": "./alkatip-basma.css",
     "./alkatip-basma.css": "./alkatip-basma.css",
-    "./alkatip-basma-local.css": "./alkatip-basma-local.css"
+    "./alkatip-basma-local.css": "./alkatip-basma-local.css",
+    "./uyghur.css": "./uyghur.css",
+    "./uyghur-local.css": "./uyghur-local.css",
+    "./scheherazade-new.css": "./scheherazade-new.css",
+    "./noto-naskh-arabic.css": "./noto-naskh-arabic.css",
+    "./noto-sans-arabic.css": "./noto-sans-arabic.css",
+    "./tailwind-theme.css": "./tailwind-theme.css",
+    "./tailwind-preset": "./tailwind-preset.cjs",
+    "./lang": {
+      "types": "./lang.d.ts",
+      "default": "./lang.js"
+    },
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json",
+    "./check": {
+      "types": "./check.d.ts",
+      "default": "./check.js"
+    }
   },
-  "sideEffects": ["*.css"],
-  "files": ["alkatip-basma.css", "alkatip-basma-local.css"],
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "*.css",
+    "tailwind-preset.cjs",
+    "lang.js",
+    "lang.d.ts",
+    "check.js",
+    "check.d.ts",
+    "bin/",
+    "fonts/",
+    "CHANGELOG.md"
+  ],
   "scripts": {
+    "build": "node scripts/build-css.mjs",
     "test": "node --test",
     "prepack": "npm test"
   },
-  "publishConfig": { "access": "public" }
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

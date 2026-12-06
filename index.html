@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try ALKATIP Basma Regular and Bold in a live Uyghur font specimen and install the CSS from npm.">
+  <meta name="description" content="Uyghur web fonts: ALKATIP Basma plus open-license Scheherazade New, Noto Naskh Arabic and Noto Sans Arabic. Compare them, see every letter form, and check your own font for Uyghur.">
   <meta name="theme-color" content="#f2f5ed">
-  <title>Uyghur Fonts · ALKATIP Basma</title>
+  <title>Uyghur Fonts</title>
   <link rel="stylesheet" href="./alkatip-basma.css">
+  <link rel="stylesheet" href="./scheherazade-new.css">
+  <link rel="stylesheet" href="./noto-naskh-arabic.css">
+  <link rel="stylesheet" href="./noto-sans-arabic.css">
   <link rel="stylesheet" href="./site.css">
   <script type="module" src="./site.js"></script>
 </head>
@@ -16,6 +19,9 @@
     <a class="brand" href="./">Uyghur Fonts</a>
     <nav aria-label="Main navigation">
       <a href="#specimen">Specimen</a>
+      <a href="#compare">Compare</a>
+      <a href="#letters">Letters</a>
+      <a href="#checker">Checker</a>
       <a href="#install">Install</a>
       <a href="https://github.com/UyghurCommunity/uyghur-fonts">GitHub</a>
     </nav>
@@ -25,20 +31,20 @@
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-copy">
         <h1 id="hero-heading">Uyghur<br class="hero-break"> Fonts</h1>
-        <p>Try ALKATIP Basma in your own text. Choose Regular or Bold, adjust the size, and get the CSS for your project.</p>
+        <p>ALKATIP Basma plus three open-license fonts ready for Uyghur. Compare them, see every letter form, and check your own font, all in your browser.</p>
         <div class="hero-actions">
           <a class="button primary" href="#specimen">Try the specimen</a>
-          <a class="button secondary" href="#install">Install from npm</a>
+          <a class="button secondary" href="#checker">Check a font</a>
         </div>
       </div>
-      <div class="hero-samples" aria-label="ALKATIP Basma weight samples">
+      <div class="hero-samples" aria-label="Font samples">
         <div class="hero-sample">
-          <span class="sample-label">Regular <span>400</span></span>
+          <span class="sample-label">ALKATIP Basma <span>400</span></span>
           <span class="uyghur-font hero-type" lang="ug-Arab" dir="rtl">ئۇيغۇرچە</span>
         </div>
         <div class="hero-sample bold">
-          <span class="sample-label">Bold <span>700</span></span>
-          <span class="uyghur-font hero-type" lang="ug-Arab" dir="rtl">ئۇيغۇرچە</span>
+          <span class="sample-label">Noto Naskh Arabic <span>700</span></span>
+          <span class="uyghur-font-naskh hero-type" lang="ug-Arab" dir="rtl">ئۇيغۇرچە</span>
         </div>
       </div>
     </section>
@@ -50,6 +56,10 @@
       </div>
       <div class="specimen">
         <div class="controls">
+          <div class="font-control">
+            <label for="font-family">Font</label>
+            <select id="font-family" data-font-select></select>
+          </div>
           <fieldset>
             <legend>Weight</legend>
             <div class="segmented">
@@ -72,13 +82,14 @@
           </div>
         </div>
         <div class="specimen-output">
-          <p class="uyghur-font" id="preview" lang="ug-Arab" dir="auto">ئۇيغۇرچە خەت نۇسخىلىرى</p>
+          <p id="preview" lang="ug-Arab" dir="auto">ئۇيغۇرچە خەت نۇسخىلىرى</p>
         </div>
         <div class="editor">
           <div class="editor-heading">
             <label for="sample-text">Your text</label>
             <div class="sample-actions" aria-label="Sample text">
               <button type="button" data-sample="alphabet">Alphabet</button>
+              <button type="button" data-sample="sentence">Sentence</button>
               <button type="button" data-sample="mixed">Mixed text</button>
               <button type="button" data-sample="numbers">Numbers</button>
             </div>
@@ -86,6 +97,49 @@
           <textarea id="sample-text" class="uyghur-font" lang="ug-Arab" dir="auto" rows="2" spellcheck="false">ئۇيغۇرچە خەت نۇسخىلىرى</textarea>
         </div>
       </div>
+    </section>
+
+    <section class="section" id="compare" aria-labelledby="compare-heading">
+      <div class="section-heading">
+        <h2 id="compare-heading">Compare the fonts</h2>
+        <p>Your specimen text in every font, with checker results.</p>
+      </div>
+      <div class="compare-grid" id="compare-grid"></div>
+    </section>
+
+    <section class="section" id="letters" aria-labelledby="letters-heading">
+      <div class="section-heading">
+        <h2 id="letters-heading">Letter forms</h2>
+        <div class="font-control inline">
+          <label for="letters-font">Font</label>
+          <select id="letters-font" data-font-select data-allow-upload></select>
+        </div>
+      </div>
+      <p class="section-note">Each Uyghur letter alone, at the start, middle and end of a word. Letters that join only to the letter before them have no start or middle form. The forms are drawn with zero-width joiners, the way a word would join them.</p>
+      <div class="table-wrap">
+        <table class="letter-table" id="letter-table">
+          <thead>
+            <tr><th scope="col">Letter</th><th scope="col">Alone</th><th scope="col">Start</th><th scope="col">Middle</th><th scope="col">End</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="checker" aria-labelledby="checker-heading">
+      <div class="section-heading">
+        <h2 id="checker-heading">Uyghur font checker</h2>
+        <p>Your font file stays on your device.</p>
+      </div>
+      <div class="checker">
+        <label class="drop-zone" id="drop-zone">
+          <input type="file" id="font-file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2">
+          <span class="drop-title">Choose a font file</span>
+          <span class="drop-hint">TTF, OTF, WOFF or WOFF2. You can also drop it here.</span>
+        </label>
+        <div class="check-result" id="check-result" aria-live="polite" hidden></div>
+      </div>
+      <p class="section-note">The checker reads the font's character map and OpenType joining rules. It looks for the 33 letters, their joined forms, the لا ligature, Uyghur punctuation, and the letters of the Latin (ULY) and Cyrillic (USY) scripts. On the command line: <code>npx -p @uyghurcommunity/uyghur-fonts uyghur-font-check MyFont.ttf</code></p>
     </section>
 
     <section class="section install-section" id="install" aria-labelledby="install-heading">
@@ -102,22 +156,91 @@
           </div>
         </div>
         <div class="install-card">
-          <h3>Import the stylesheet</h3>
+          <h3>Style every Uyghur element</h3>
           <div class="snippet">
-            <pre tabindex="0"><code id="import-code">import '@uyghurcommunity/uyghur-fonts/alkatip-basma.css';</code></pre>
-            <button type="button" data-copy="import-code" aria-label="Copy stylesheet import">Copy</button>
+            <pre tabindex="0"><code id="auto-code">import '@uyghurcommunity/uyghur-fonts/uyghur.css';</code></pre>
+            <button type="button" data-copy="auto-code" aria-label="Copy automatic stylesheet import">Copy</button>
           </div>
-          <p>Apply <code>class="uyghur-font"</code> to the text you want to style.</p>
+          <p>Styles every element with <code>lang="ug"</code> or <code>lang="ug-Arab"</code>, and the <code>uyghur-font</code> class. Bundled Noto Naskh Arabic fills in when ALKATIP Basma cannot load.</p>
+        </div>
+        <div class="install-card">
+          <h3>Pick one open font</h3>
+          <div class="snippet">
+            <pre tabindex="0"><code id="family-code">import '@uyghurcommunity/uyghur-fonts/noto-naskh-arabic.css';
+import '@uyghurcommunity/uyghur-fonts/noto-sans-arabic.css';
+import '@uyghurcommunity/uyghur-fonts/scheherazade-new.css';</code></pre>
+            <button type="button" data-copy="family-code" aria-label="Copy bundled font imports">Copy</button>
+          </div>
+          <p>Classes: <code>uyghur-font-naskh</code>, <code>uyghur-font-sans</code>, <code>uyghur-font-scheherazade</code>. The files are served from your own site.</p>
+        </div>
+        <div class="install-card">
+          <h3>CSS variables</h3>
+          <div class="snippet">
+            <pre tabindex="0"><code id="vars-code">.article {
+  font-family: var(--uyghur-font-family);
+  line-height: var(--uyghur-line-height);
+}</code></pre>
+            <button type="button" data-copy="vars-code" aria-label="Copy CSS variables example">Copy</button>
+          </div>
+          <p>Set by <code>uyghur.css</code>. Override them on <code>:root</code> to change the font stack or line height.</p>
+        </div>
+        <div class="install-card">
+          <h3>Tailwind CSS v4</h3>
+          <div class="snippet">
+            <pre tabindex="0"><code id="tw4-code">@import "tailwindcss";
+@import "@uyghurcommunity/uyghur-fonts/uyghur.css";
+@import "@uyghurcommunity/uyghur-fonts/tailwind-theme.css";</code></pre>
+            <button type="button" data-copy="tw4-code" aria-label="Copy Tailwind CSS v4 setup">Copy</button>
+          </div>
+          <p>Then use <code>font-uyghur</code>, <code>font-uyghur-naskh</code>, <code>font-uyghur-sans</code>, <code>font-uyghur-scheherazade</code> and <code>leading-uyghur</code>.</p>
+        </div>
+        <div class="install-card">
+          <h3>Tailwind CSS v3</h3>
+          <div class="snippet">
+            <pre tabindex="0"><code id="tw3-code">// tailwind.config.js
+module.exports = {
+  presets: [require('@uyghurcommunity/uyghur-fonts/tailwind-preset')],
+};</code></pre>
+            <button type="button" data-copy="tw3-code" aria-label="Copy Tailwind CSS v3 preset">Copy</button>
+          </div>
+          <p>Import <code>uyghur.css</code> once in your app as well, so the font files load.</p>
+        </div>
+        <div class="install-card">
+          <h3>Next.js</h3>
+          <div class="snippet">
+            <pre tabindex="0"><code id="next-code">// app/layout.js
+import '@uyghurcommunity/uyghur-fonts/uyghur.css';
+
+export default function RootLayout({ children }) {
+  return (
+    &lt;html lang="ug-Arab" dir="rtl"&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+            <button type="button" data-copy="next-code" aria-label="Copy Next.js layout">Copy</button>
+          </div>
+          <p>For preloading with <code>next/font/local</code>, see the <a href="https://github.com/UyghurCommunity/uyghur-fonts#nextjs">README</a>.</p>
+        </div>
+        <div class="install-card">
+          <h3>Mark Uyghur text</h3>
+          <div class="snippet">
+            <pre tabindex="0"><code id="lang-code">import { markUyghur } from '@uyghurcommunity/uyghur-fonts/lang';
+
+markUyghur(document.body);</code></pre>
+            <button type="button" data-copy="lang-code" aria-label="Copy lang helper example">Copy</button>
+          </div>
+          <p>Adds <code>lang="ug-Arab"</code> and <code>dir="rtl"</code> to paragraphs, headings and other text that reads as Uyghur and has no language set. Setting <code>lang</code> in your markup is still better.</p>
         </div>
       </div>
-      <p class="install-note">For installed fonts only, import <code>@uyghurcommunity/uyghur-fonts/alkatip-basma-local.css</code>.</p>
+      <p class="install-note">For installed fonts only, with no requests to another host, import <code>uyghur-local.css</code> or <code>alkatip-basma-local.css</code>.</p>
       <p id="copy-status" class="sr-only" role="status"></p>
     </section>
   </main>
 
   <footer class="page-width site-footer">
     <a href="https://github.com/UyghurCommunity">UyghurCommunity</a>
-    <p>ALKATIP Basma by Alim Ahat and Ruzmuhammad, Uighursoft. <a href="https://www.onlinewebfonts.com/download/3c16518f40da2fc2901f37666c0556a7">Font source</a></p>
+    <p>ALKATIP Basma by Alim Ahat and Ruzmuhammad, Uighursoft. <a href="https://www.onlinewebfonts.com/download/3c16518f40da2fc2901f37666c0556a7">Font source</a>. Scheherazade New by SIL Global and Noto Naskh Arabic and Noto Sans Arabic by the Noto Project Authors, under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.</p>
   </footer>
 </body>
 </html>
