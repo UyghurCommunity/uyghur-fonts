@@ -1,0 +1,8 @@
+/* Tailwind CSS v4: @import this after "tailwindcss" for font-uyghur and leading-uyghur. */
+@theme {
+  --font-uyghur: "ALKATIP Basma", "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --font-uyghur-scheherazade: "Scheherazade New", "Noto Naskh Arabic", Tahoma, serif;
+  --font-uyghur-naskh: "Noto Naskh Arabic", Tahoma, serif;
+  --font-uyghur-sans: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --leading-uyghur: 1.9;
+}
